@@ -189,21 +189,21 @@ def build_reasons(
 ) -> List[str]:
     reasons: List[str] = []
     if source_debug.get('direct_similar'):
-        reasons.append('Listed as similar to one of the supplied perfumes.')
+        reasons.append('مشابه یکی از عطرهای مورد اشاره کاربر می‌باشد')
     if source_debug.get('similar_user_score', 0.0) > 0:
-        reasons.append('Liked or wanted by users with overlapping perfume taste.')
+        reasons.append('مورد پسند کاربرانی با سلیقه‌ی مشابه')
     if source_debug.get('als_score', 0.0) > 0:
-        reasons.append('Collaborative item-factor model places it close to your supplied perfumes.')
+        reasons.append('مدل مشارکتی  item-factor این عطر را نزدیک به عطرهای مورد اشاره میداند')
     if profile_evidence.get('matched_notes'):
-        reasons.append('Matches notes: ' + ', '.join(profile_evidence['matched_notes'][:6]) + '.')
+        reasons.append('نوت های مطابق: ' + ', '.join(profile_evidence['matched_notes'][:6]) + '.')
     if profile_evidence.get('matched_accords'):
-        reasons.append('Matches scent profile: ' + ', '.join(profile_evidence['matched_accords'][:6]) + '.')
+        reasons.append('رایحه‌های مطابق: ' + ', '.join(profile_evidence['matched_accords'][:6]) + '.')
     if profile_evidence.get('matched_seasons'):
-        reasons.append('Good seasonal fit for: ' + ', '.join(profile_evidence['matched_seasons']) + '.')
+        reasons.append('مناسب برای فصول: ' + ', '.join(profile_evidence['matched_seasons']) + '.')
     if profile.get('vote_value'):
         reasons.append(f'Community rating {profile.get("vote_value"):.2f}/5 with broad popularity signal.')
     if not reasons:
-        reasons.append('Best available warehouse fallback based on overall profile quality and stock availability.')
+        reasons.append('بهترین گزینه جایگزین موجود در انبار بر اساس کیفیت کلی و همچنین موجودی انبار')
     return reasons[:max_reasons]
 
 
