@@ -1,0 +1,29 @@
+services:
+  api:
+    build: .
+    container_name: perfume_recommender_api
+    env_file:
+      - .env
+    environment:
+      ARTIFACT_DIR: /app/data/artifacts
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data/artifacts:/app/data/artifacts
+    depends_on:
+      - mongo
+    restart: unless-stopped
+
+  # Use this only if you want Docker to host MongoDB. If your MongoDB is already running elsewhere,
+  # set MONGO_URI in .env to that server and remove/comment this service.
+  mongo:
+    image: mongo:7
+    container_name: perfume_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    restart: unless-stopped
+
+volumes:
+  mongo_data:

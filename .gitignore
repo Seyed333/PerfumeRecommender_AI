@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+data/artifacts/*
+!data/artifacts/.gitkeep
+*.zip
+.venv
+
